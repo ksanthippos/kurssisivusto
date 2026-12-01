@@ -4874,6 +4874,7 @@ function calculateGroupScheduleEvents(courseData, schedule) {
   const lessons = courseData?.lessons || [];
   const exceptions = schedule.exceptions || [];
   const continuations = schedule.continuations || schedule.jatkotunnit || [];
+  const removals = schedule.removals || [];
 
   const startDate = new Date(`${schedule.startDate}T12:00:00`);
   const endDate = new Date(`${schedule.endDate}T12:00:00`);
@@ -4924,6 +4925,20 @@ function calculateGroupScheduleEvents(courseData, schedule) {
         });
       } else {
         normalLessonCount++;
+        let removal = removals.find((r) => Number(r.lesson) === normalLessonCount);
+        while (removal) {
+          const skippedLesson = lessons.find((l) => l.lesson === normalLessonCount) || null;
+          events.push({
+            type: "removal",
+            date: isoDate,
+            removal,
+            lesson: skippedLesson,
+            exception: null,
+            continuation: null
+          });
+          normalLessonCount++;
+          removal = removals.find((r) => Number(r.lesson) === normalLessonCount);
+        }
         const lesson = lessons.find((l) => l.lesson === normalLessonCount) || null;
         if (lesson) {
           lastNormalLesson = lesson;
@@ -4978,7 +4993,13 @@ function calculateGroupScheduleEvents(courseData, schedule) {
     }
   });
 
-  events.sort((a, b) => a.date.localeCompare(b.date));
+  events.sort((a, b) => {
+    const dateCmp = a.date.localeCompare(b.date);
+    if (dateCmp !== 0) return dateCmp;
+    if (a.type === "removal" && b.type !== "removal") return -1;
+    if (a.type !== "removal" && b.type === "removal") return 1;
+    return 0;
+  });
   return events;
 }
 
@@ -5049,6 +5070,23 @@ async function renderAikataulu() {
 
     aikatauluLessonsList.innerHTML = events
       .map((event) => {
+        if (event.type === "removal") {
+          const skippedNum = event.removal?.lesson ?? event.lesson?.lesson ?? "";
+          const skippedTitle = event.lesson ? (event.lesson.topic || event.lesson.title || "") : (event.removal?.title || "");
+          const reason = event.removal?.description || "Aihe jätetään väliin aikataulusyistä.";
+          return `
+            <article class="lesson-card removal-card">
+              <div class="lesson-header">
+                <div>
+                  <p class="lesson-number removal-number">⚠️ HUOM! · Aihe ohitettu</p>
+                  <h3 class="lesson-card-title">${skippedNum ? `Oppitunti #${escapeHtml(String(skippedNum))}` : "Oppitunti"}${skippedTitle ? `: ${escapeHtml(skippedTitle)}` : ""}</h3>
+                  <p class="lesson-card-body-text">${escapeHtml(reason)}</p>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
         if (event.type === "exception") {
           return `
             <article class="lesson-card exception-card" data-date="${event.date}">
@@ -5386,7 +5424,7 @@ async function getLessonForDate(course, schedule, isoDate) {
 
   const courseData = await getCourseData(course.code);
   const events = calculateGroupScheduleEvents(courseData, schedule);
-  const match = events.find((ev) => ev.date === isoDate);
+  const match = events.find((ev) => ev.date === isoDate && ev.type !== "removal");
   if (!match) return null;
 
   if (match.type === "exception") {

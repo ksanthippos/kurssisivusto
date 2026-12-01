@@ -4486,6 +4486,26 @@ a:hover {
   border: 1px dashed var(--color-border);
 }
 
+.lesson-card.removal-card {
+  background: #fff7ed;
+  border: 1px dashed #fdba74;
+  border-left: 5px solid #f97316;
+}
+
+.lesson-card.removal-card .removal-number {
+  color: #c2410c;
+}
+
+[data-theme="dark"] .lesson-card.removal-card {
+  background: rgba(249, 115, 22, 0.1);
+  border-color: #c2410c;
+  border-left: 5px solid #f97316;
+}
+
+[data-theme="dark"] .lesson-card.removal-card .removal-number {
+  color: #fb923c;
+}
+
 .lesson-card.current-lesson,
 .lesson-card.continuation-card.current-lesson,
 .lesson-card.exception-card.current-lesson {
