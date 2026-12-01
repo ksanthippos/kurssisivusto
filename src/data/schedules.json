@@ -159,7 +159,14 @@
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
           }
         ],
-        "continuations": []
+        "continuations": [
+        ],
+        "removals": [
+          {
+            "lesson": 10,
+            "description": "Aihe jätetään väliin itsenäisyysjuhlan vuoksi."
+          }
+        ]
       }
     }
   },
