@@ -157,6 +157,11 @@
             "date": "2026-11-27",
             "type": "*** KOE ***",
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
+          },
+          {
+            "date": "2026-12-04",
+            "type": "ITSENÄISYYSJUHLA",
+            "description": "Uusi aihe vasta ensi kerralla."
           }
         ],
         "continuations": [
