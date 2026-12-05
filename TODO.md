@@ -1,3 +1,5 @@
+HETI 2. jakson loputtua: MA_72 lisää aiheeksi monikulmiot osa 2, puuttuu kokonaan!
+
 1. OPSin mukaisest kriteerit sivustolle ja oppituntien linkitys
 a) jokaiselle tunnille OPH:n mukaiset kriteerit (erityisesti arvosanan 5 ns. minimikriteerit selkeästi näkyviin)
 b) sijainti oppitunnin lopussa
