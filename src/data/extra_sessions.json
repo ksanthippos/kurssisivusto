@@ -1,3 +1,18 @@
 {
-  "sessions": []
+  "sessions": [
+    {
+      "date": "2026-12-17",
+      "type": "rästikoe",
+      "time": "14.30",
+      "room": "A2090",
+      "description": "2. jakson ma-fy-rästikoetilaisuus. Ilmoittaudu opettajalle etukäteen!"
+    },
+    {
+      "date": "2026-12-10",
+      "type": "tukiopetus",
+      "time": "14.30",
+      "room": "A2090",
+      "description": "Koekertausta ja muuta apua ma-fy-opintoihin."
+    }
+  ]
 }
