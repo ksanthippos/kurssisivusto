@@ -44,7 +44,8 @@ import {
   selectScheduleGroup,
   renderAikataulu,
   renderSubstituteGuide,
-  initInstructionsForm
+  initInstructionsForm,
+  handleInstructionsSubmit
 } from "./schedule.js";
 import { initSpotlightSearch } from "./search.js";
 import { initWhiteboard, openWhiteboard, closeWhiteboard, toggleWhiteboard, isWhiteboardOpen } from "./whiteboard.js";
