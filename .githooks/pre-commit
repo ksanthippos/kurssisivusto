@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
-# Automaattinen versionumeron päivitys ennen committia
+# 1. JSON-syntaksin automaattitarkistus ennen committia
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+JSON_CHECK="$REPO_DIR/scripts/check_json.py"
+
+if [ -f "$JSON_CHECK" ]; then
+  python3 "$JSON_CHECK" || exit 1
+fi
+
+# 2. Automaattinen versionumeron päivitys ennen committia
 SCRIPT="$REPO_DIR/scripts/update_version.py"
 
 if [ -f "$SCRIPT" ]; then
   python3 "$SCRIPT"
   git -C "$REPO_DIR" add "$REPO_DIR/src/version.js" "$REPO_DIR/src/data/version.json" 2>/dev/null || true
 fi
-

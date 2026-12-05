@@ -445,6 +445,16 @@
 
       <div class="header-actions">
         <button 
+          id="header-search-btn" 
+          class="header-action-btn header-search-btn" 
+          type="button" 
+          aria-label="Pikahaku (Ctrl+K)" 
+          title="Pikahaku (Ctrl+K / Cmd+K)"
+        >
+          <span aria-hidden="true">🔍</span>
+        </button>
+
+        <button 
           id="header-presentation-btn" 
           class="header-action-btn header-presentation-btn" 
           type="button" 
@@ -1415,6 +1425,43 @@
   <nav class="mobile-bottom-bar" id="mobile-bottom-bar" aria-label="Mobiilin päävalikko">
     <!-- Renderöidään dynaamisesti JS:ssä järjestettävien slottien mukaan -->
   </nav>
+
+  <!-- Pikahaku (Spotlight / Ctrl+K) -->
+  <div id="spotlight-modal" class="spotlight-modal" role="dialog" aria-modal="true" aria-labelledby="spotlight-input" hidden>
+    <div id="spotlight-backdrop" class="spotlight-backdrop"></div>
+    <div class="spotlight-card">
+      <div class="spotlight-search-bar">
+        <span class="spotlight-search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="text"
+          id="spotlight-input"
+          class="spotlight-input"
+          placeholder="Hae oppitunteja, käsitteitä, kaavoja, kirjoja… (esim. Ohmin laki)"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="spotlight-clear-btn" class="spotlight-clear-btn" title="Tyhjennä haku" hidden>✕</button>
+        <kbd class="spotlight-kbd-hint">ESC</kbd>
+        <button type="button" id="spotlight-close-btn" class="spotlight-close-btn" aria-label="Sulje haku" title="Sulje">✕</button>
+      </div>
+
+      <div class="spotlight-filters" role="tablist" aria-label="Rajaa hakua">
+        <button type="button" class="spotlight-filter-pill active" data-search-filter="all">Kaikki</button>
+        <button type="button" class="spotlight-filter-pill" data-search-filter="matematiikka">📐 Matematiikka</button>
+        <button type="button" class="spotlight-filter-pill" data-search-filter="fysiikka">⚡ Fysiikka</button>
+        <button type="button" class="spotlight-filter-pill" data-search-filter="materiaali">📚 Kirjat &amp; Kertaus</button>
+        <span id="spotlight-count" class="spotlight-count"></span>
+      </div>
+
+      <div id="spotlight-results" class="spotlight-results" role="listbox" aria-label="Hakutulokset"></div>
+
+      <div class="spotlight-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> Liiku</span>
+        <span><kbd>Enter</kbd> Avaa</span>
+        <span><kbd>Ctrl+K</kbd> / <kbd>⌘K</kbd> Pikahaku</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Näytön hereilläpito -herätepulssi (TV HDMI & PC standby esto) -->
   <div id="screen-keepawake-pulse" style="position:fixed;width:1px;height:1px;bottom:0;right:0;pointer-events:none;opacity:0.001;z-index:9999;" aria-hidden="true"></div>
