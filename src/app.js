@@ -193,13 +193,14 @@ async function init() {
     updateFooterInfo();
 
     // Ladataan rinnakkain perusdata
-    const [coursesRes, booksRes, revisionsRes, infoRes, timetableRes, schedulesRes, factsRes] = await Promise.all([
+    const [coursesRes, booksRes, revisionsRes, infoRes, timetableRes, schedulesRes, extraRes, factsRes] = await Promise.all([
       fetch("src/data/courses.json"),
       fetch("src/data/books.json"),
       fetch("src/data/revisions.json"),
       fetch("src/data/info.json"),
       fetch("src/data/lukujarjestys.json"),
       fetch("src/data/schedules.json"),
+      fetch("src/data/extra_sessions.json"),
       fetch("src/data/science_facts.json")
     ]);
 
@@ -218,6 +219,7 @@ async function init() {
     if (infoRes.ok) state.info = await infoRes.json();
     if (timetableRes && timetableRes.ok) state.timetable = await timetableRes.json();
     if (schedulesRes && schedulesRes.ok) state.schedules = await schedulesRes.json();
+    if (extraRes && extraRes.ok) state.extraSessions = await extraRes.json();
     if (factsRes && factsRes.ok) state.scienceFacts = await factsRes.json();
 
     setupEventListeners();
@@ -2195,6 +2197,20 @@ function getHomeWeekData(offset = 0) {
   const exams = groupEvents(rawExams);
   const exceptions = groupEvents(rawExceptions);
 
+  const rawExtraList = Array.isArray(state.extraSessions)
+    ? state.extraSessions
+    : (state.extraSessions?.sessions || []);
+  const extraSessions = rawExtraList
+    .filter((s) => s && s.date >= startIso && s.date <= endIso)
+    .map((s) => ({
+      date: s.date,
+      type: s.type || "",
+      time: s.time || "",
+      room: s.room || "",
+      description: s.description || ""
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date) || String(a.time).localeCompare(String(b.time)));
+
   let nextExam = null;
   if (exams.length === 0) {
     const todayIso = formatDate(now);
@@ -2235,6 +2251,7 @@ function getHomeWeekData(offset = 0) {
     endIso,
     exams,
     exceptions,
+    extraSessions,
     nextExam,
     fact
   };
@@ -2249,6 +2266,14 @@ function renderHomeWeekInfoCardHtml() {
     ? `${weekdayNames[now.getDay()]} ${now.getDate()}.${now.getMonth() + 1}.${now.getFullYear()}`
     : `Viikko ${weekData.weekNum} · ${formatDateRange(weekData.startIso, weekData.endIso)}`;
 
+  const renderGroupLinks = (groups = []) => `
+    <div class="home-week-groups-list">
+      ${groups
+        .map((grp) => `<a href="#/aikataulu/${encodeURIComponent(grp)}" class="home-week-groups-badge home-week-group-link" title="Avaa ryhmän ${escapeHtml(grp)} aikataulu">${escapeHtml(grp)}</a>`)
+        .join("")}
+    </div>
+  `;
+
   let examsHtml = "";
   if (weekData.exams.length > 0) {
     examsHtml = `
@@ -2257,11 +2282,11 @@ function renderHomeWeekInfoCardHtml() {
           .map((item) => `
             <li class="home-week-event-item exam-item">
               <div class="home-week-event-top">
-                <span class="home-week-groups-badge">${escapeHtml(item.groups.join(", "))}</span>
+                ${renderGroupLinks(item.groups)}
                 <span class="home-week-event-date">${formatDisplayDate(item.date)}</span>
               </div>
               <div class="home-week-event-desc">
-                <strong>${escapeHtml(item.type.replace(/\*/g, "").trim())}</strong>${item.description ? `: ${escapeHtml(item.description)}` : ""}
+                <strong>${escapeHtml(item.type.replace(/\*/g, "").trim().toUpperCase())}</strong>${item.description ? `: ${escapeHtml(item.description)}` : ""}
               </div>
             </li>
           `)
@@ -2274,9 +2299,50 @@ function renderHomeWeekInfoCardHtml() {
         <p class="home-week-empty-main">Ei kokeita tällä viikolla 👍</p>
         ${
           weekData.nextExam
-            ? `<p class="home-week-empty-sub">Seuraava tiedossa oleva koe: <strong>${escapeHtml(weekData.nextExam.groupCode)}</strong> (${formatDisplayDate(weekData.nextExam.date)})</p>`
+            ? `<p class="home-week-empty-sub">Seuraava tiedossa oleva koe: <a href="#/aikataulu/${encodeURIComponent(weekData.nextExam.groupCode)}" class="home-week-inline-group-link" title="Avaa ryhmän aikataulu"><strong>${escapeHtml(weekData.nextExam.groupCode)}</strong></a> (${formatDisplayDate(weekData.nextExam.date)})</p>`
             : ""
         }
+      </div>
+    `;
+  }
+
+  let extraSessionsHtml = "";
+  if (weekData.extraSessions.length > 0) {
+    extraSessionsHtml = `
+      <ul class="home-week-event-list">
+        ${weekData.extraSessions
+          .map((item) => {
+            const rawType = String(item.type || "").trim();
+            const isRetake = /rästi/i.test(rawType);
+            const isSupport = /tuki/i.test(rawType);
+            const typeLabel = rawType ? rawType.toUpperCase() : "TILAISUUS";
+            const itemClass = isRetake ? "retake-item" : isSupport ? "support-item" : "";
+            const badgeClass = isRetake ? "is-retake" : isSupport ? "is-support" : "";
+            const rawTime = String(item.time || "").trim();
+            const formattedTime = rawTime ? (/^klo/i.test(rawTime) ? rawTime : `klo ${rawTime}`) : "";
+            const rawRoom = String(item.room || "").trim();
+            const metaText = [formattedTime, rawRoom].filter(Boolean).join("\u00A0\u00A0");
+
+            return `
+              <li class="home-week-event-item ${itemClass}">
+                <div class="home-week-event-top">
+                  ${metaText ? `<span class="home-week-meta-badge ${badgeClass}">${escapeHtml(metaText)}</span>` : "<span></span>"}
+                  <span class="home-week-event-date">${formatDisplayDate(item.date)}</span>
+                </div>
+                <div class="home-week-event-desc">
+                  <strong>${escapeHtml(typeLabel)}</strong>${item.description ? `: ${escapeHtml(item.description)}` : ""}
+                </div>
+              </li>
+            `;
+          })
+          .join("")}
+      </ul>
+    `;
+  } else {
+    extraSessionsHtml = `
+      <div class="home-week-empty-notice">
+        <p class="home-week-empty-main">Ei rästikokeita tai tukiopetusta</p>
+        <p class="home-week-empty-sub">Ei erillisiä tilaisuuksia tällä viikolla.</p>
       </div>
     `;
   }
@@ -2289,7 +2355,7 @@ function renderHomeWeekInfoCardHtml() {
           .map((item) => `
             <li class="home-week-event-item">
               <div class="home-week-event-top">
-                <span class="home-week-groups-badge">${escapeHtml(item.groups.join(", "))}</span>
+                ${renderGroupLinks(item.groups)}
                 <span class="home-week-event-date">${formatDisplayDate(item.date)}</span>
               </div>
               <div class="home-week-event-desc">
@@ -2328,22 +2394,34 @@ function renderHomeWeekInfoCardHtml() {
       </div>
 
       <div class="home-week-grid">
-        <div class="home-week-item-card">
-          <div class="home-week-item-header">
-            <span class="home-week-item-icon" aria-hidden="true">📝</span>
-            <h4 class="home-week-item-title">Kokeet tällä viikolla</h4>
+        <div class="home-week-left-stack">
+          <div class="home-week-item-card">
+            <div class="home-week-item-header">
+              <span class="home-week-item-icon" aria-hidden="true">📝</span>
+              <h4 class="home-week-item-title">Kokeet tällä viikolla</h4>
+            </div>
+            <div class="home-week-item-body ${weekData.exams.length === 0 ? "is-empty" : ""}">
+              ${examsHtml}
+            </div>
           </div>
-          <div class="home-week-item-body">
-            ${examsHtml}
+
+          <div class="home-week-item-card">
+            <div class="home-week-item-header">
+              <span class="home-week-item-icon" aria-hidden="true">🗓️</span>
+              <h4 class="home-week-item-title">Tukiopetus ja rästikokeet</h4>
+            </div>
+            <div class="home-week-item-body ${weekData.extraSessions.length === 0 ? "is-empty" : ""}">
+              ${extraSessionsHtml}
+            </div>
           </div>
         </div>
 
-        <div class="home-week-item-card">
+        <div class="home-week-item-card home-week-right-card">
           <div class="home-week-item-header">
             <span class="home-week-item-icon" aria-hidden="true">📌</span>
             <h4 class="home-week-item-title">Muu poikkeusohjelma</h4>
           </div>
-          <div class="home-week-item-body">
+          <div class="home-week-item-body ${weekData.exceptions.length === 0 ? "is-empty" : ""}">
             ${exceptionsHtml}
           </div>
         </div>

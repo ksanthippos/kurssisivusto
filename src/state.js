@@ -7,6 +7,7 @@ export const state = {
   info: null,
   timetable: null,
   schedules: null,
+  extraSessions: null,
   activeScheduleGroup: null,
   _courseDataMap: {},
   favorites: [], // Esim. ["MA_81", "kertaus", "kirjat"]

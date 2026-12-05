@@ -5389,9 +5389,31 @@ a:hover {
 
 .home-week-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-bottom: 20px;
+  align-items: stretch;
+}
+
+.home-week-left-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.home-week-left-stack .home-week-item-card {
+  flex: 1 1 auto;
+}
+
+.home-week-right-card {
+  height: 100%;
+}
+
+.home-week-item-body.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .home-week-item-card {
@@ -5448,12 +5470,28 @@ a:hover {
   border-left: 3px solid #f59e0b;
 }
 
+.home-week-event-item.retake-item {
+  border-left: 3px solid #ef4444;
+}
+
+.home-week-event-item.support-item {
+  border-left: 3px solid #10b981;
+}
+
 .home-week-event-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.home-week-groups-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
 }
 
 .home-week-groups-badge {
@@ -5464,11 +5502,69 @@ a:hover {
   padding: 2px 8px;
   border-radius: 4px;
   letter-spacing: 0.02em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-week-group-link:hover {
+  background: rgba(37, 99, 235, 0.2);
+  transform: translateY(-1px);
 }
 
 [data-theme="dark"] .home-week-groups-badge {
   background: rgba(96, 165, 250, 0.18);
   color: #93c5fd;
+}
+
+[data-theme="dark"] .home-week-group-link:hover {
+  background: rgba(96, 165, 250, 0.3);
+}
+
+.home-week-inline-group-link {
+  color: var(--color-primary-light);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+.home-week-inline-group-link:hover {
+  border-bottom-style: solid;
+}
+
+.home-week-meta-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.02em;
+  background: var(--color-surface-subtle);
+  color: var(--color-heading);
+  border: 1px solid var(--color-border);
+}
+
+.home-week-meta-badge.is-retake {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.home-week-meta-badge.is-support {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+[data-theme="dark"] .home-week-meta-badge.is-retake {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+[data-theme="dark"] .home-week-meta-badge.is-support {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.32);
 }
 
 .home-week-event-date {
