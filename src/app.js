@@ -47,7 +47,7 @@ import {
   initInstructionsForm,
   handleInstructionsSubmit
 } from "./schedule.js";
-import { initSpotlightSearch } from "./search.js";
+import { initSpotlightSearch, openSpotlightSearch } from "./search.js";
 import { initWhiteboard, openWhiteboard, closeWhiteboard, toggleWhiteboard, isWhiteboardOpen } from "./whiteboard.js";
 // DOM-elementit
 const courseSelect = document.querySelector("#course-select");
@@ -685,12 +685,19 @@ function initPresentationMode() {
   const presExitBtn = document.querySelector("#pres-exit-btn");
   const headerPresBtn = document.querySelector("#header-presentation-btn");
   const lessonPresBtn = document.querySelector("#btn-lesson-presentation");
+  const settingsPresBtn = document.querySelector("#settings-presentation-toggle-btn");
 
   if (headerPresBtn) {
     headerPresBtn.addEventListener("click", () => togglePresentationMode());
   }
   if (lessonPresBtn) {
     lessonPresBtn.addEventListener("click", () => togglePresentationMode());
+  }
+  if (settingsPresBtn) {
+    settingsPresBtn.addEventListener("click", () => {
+      closeSettingsPopover();
+      togglePresentationMode();
+    });
   }
 
   if (presPrevBtn) {
@@ -806,6 +813,9 @@ function enterPresentationMode() {
   const lessonBtn = document.querySelector("#btn-lesson-presentation");
   if (lessonBtn) lessonBtn.classList.add("is-active");
 
+  const settingsPresLabel = document.querySelector("#settings-presentation-toggle-label");
+  if (settingsPresLabel) settingsPresLabel.textContent = "Sulje esitystila";
+
   updatePresentationBar();
   updateKeepAwakeState();
   showToast("📺 Älytaulun esitystila aktivoitu. Käytä nuolia tai clickeriä. Poistu painamalla Esc.");
@@ -824,6 +834,9 @@ function exitPresentationMode() {
 
   const lessonBtn = document.querySelector("#btn-lesson-presentation");
   if (lessonBtn) lessonBtn.classList.remove("is-active");
+
+  const settingsPresLabel = document.querySelector("#settings-presentation-toggle-label");
+  if (settingsPresLabel) settingsPresLabel.textContent = "Avaa esitystila älytaululle";
 
   if (document.fullscreenElement) {
     try {
@@ -2306,6 +2319,11 @@ function renderHomeWeekInfoCardHtml() {
           </div>
           <h3 class="home-week-day-title">${escapeHtml(headerDateStr)}</h3>
         </div>
+        <button type="button" class="home-search-bar" id="home-search-btn" title="Hae oppitunneista, käsitteistä, kaavoista ja kirjoista (Ctrl+K)">
+          <span class="home-search-icon" aria-hidden="true">🔍</span>
+          <span class="home-search-text">Hae aiheita, kaavoja, kirjoja…</span>
+          <kbd class="home-search-kbd">Ctrl+K</kbd>
+        </button>
         <div class="home-week-weather" id="home-week-weather"></div>
       </div>
 
@@ -2367,7 +2385,11 @@ function setupHomeWeekCardEvents() {
   const prevBtn = document.querySelector("#home-week-prev-btn");
   const nextBtn = document.querySelector("#home-week-next-btn");
   const todayBtn = document.querySelector("#home-week-today-btn");
+  const homeSearchBtn = document.querySelector("#home-search-btn");
 
+  if (homeSearchBtn) {
+    homeSearchBtn.addEventListener("click", () => openSpotlightSearch());
+  }
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
       state.homeWeekOffset--;

@@ -350,6 +350,21 @@ export function closeSpotlightSearch() {
   if (!modal || modal.hidden) return;
   modal.hidden = true;
   document.body.classList.remove("spotlight-open");
+
+  const input = document.querySelector("#spotlight-input");
+  const clearBtn = document.querySelector("#spotlight-clear-btn");
+  const resultsEl = document.querySelector("#spotlight-results");
+  const countEl = document.querySelector("#spotlight-count");
+  if (input) input.value = "";
+  if (clearBtn) clearBtn.hidden = true;
+  activeFilter = "all";
+  selectedIndex = 0;
+  currentResults = [];
+  document.querySelectorAll(".spotlight-filter-pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.searchFilter === "all");
+  });
+  if (resultsEl) resultsEl.innerHTML = "";
+  if (countEl) countEl.textContent = "";
 }
 
 export function isSpotlightOpen() {

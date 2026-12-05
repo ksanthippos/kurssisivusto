@@ -455,16 +455,6 @@
         </button>
 
         <button 
-          id="header-presentation-btn" 
-          class="header-action-btn header-presentation-btn" 
-          type="button" 
-          aria-label="Esitystila älytaululle" 
-          title="Esitystila älytaululle (F)"
-        >
-          <span aria-hidden="true">📺</span>
-        </button>
-
-        <button 
           id="header-settings-btn" 
           class="header-settings-btn" 
           type="button" 
@@ -649,13 +639,13 @@
               </div>
             </details>
 
-            <!-- 5. Näytön hereilläpito (TV ja työkone) -->
+            <!-- 5. Näytön asetukset (hereilläpito & esitystila) -->
             <details class="settings-card" id="card-setting-keepawake">
               <summary class="settings-card-summary">
                 <div class="settings-card-summary-left">
                   <span class="settings-card-icon" aria-hidden="true">🖥️</span>
                   <div class="settings-card-title-group">
-                    <h4 class="settings-card-title">Näytön hereilläpito (TV & työkone)</h4>
+                    <h4 class="settings-card-title">Näytön asetukset</h4>
                     <span class="settings-card-status-badge" id="summary-badge-keepawake">Valkotaulu & esitystila</span>
                   </div>
                 </div>
@@ -663,7 +653,7 @@
               </summary>
               <div class="settings-card-body">
                 <div class="settings-group">
-                  <h4 class="settings-group-title">☕ Automaattisen lukittumisen ja nukahtamisen esto</h4>
+                  <h4 class="settings-group-title">☕ Näytön hereilläpito (TV & työkone)</h4>
                   <p class="settings-group-desc">
                     Estää kosketusnäyttö-TV:n nukahtamisen (esim. 10 min aikaraja) ja työkoneen automaattisen lukittumisen (esim. 15 min) oppitunnin aikana huomaamattomalla Screen Wake Lock- ja Keep-Alive -herätteellä:
                   </p>
@@ -681,6 +671,20 @@
                       <span class="theme-opt-label">Pois päältä</span>
                     </button>
                   </div>
+                </div>
+
+                <div class="settings-group settings-group-separated">
+                  <h4 class="settings-group-title">📺 Älytaulun esitystila</h4>
+                  <p class="settings-group-desc">
+                    Piilottaa yläpalkin, suurentaa oppituntitekstin ja aktivoi nuolinäppäin-/clicker-ohjauksen (pikanäppäin <code>F</code> oppitunnilla tai <code>Alt+P</code>):
+                  </p>
+                  <button type="button" class="teacher-tool-btn" id="settings-presentation-toggle-btn">
+                    <span class="teacher-tool-icon">📺</span>
+                    <span class="teacher-tool-info">
+                      <strong id="settings-presentation-toggle-label">Avaa esitystila älytaululle</strong>
+                      <small>Suurentaa tekstin ja kaavat koko ruudulle</small>
+                    </span>
+                  </button>
                 </div>
               </div>
             </details>
