@@ -1138,6 +1138,24 @@ function exportPNG() {
 }
 
 /**
+ * Päivittää split-tilan runkoluokan ja sulkee tarvittaessa hampurilaisvalikon
+ */
+function syncSplitBodyClass(isSplitActive) {
+  if (isSplitActive) {
+    document.body.classList.add("whiteboard-split-active");
+    return;
+  }
+  document.body.classList.remove("whiteboard-split-active");
+  const mainNavEl = document.querySelector("#main-nav");
+  const menuToggleEl = document.querySelector("#menu-toggle");
+  if (mainNavEl) mainNavEl.classList.remove("is-open");
+  if (menuToggleEl) {
+    menuToggleEl.classList.remove("is-active");
+    menuToggleEl.setAttribute("aria-expanded", "false");
+  }
+}
+
+/**
  * Asettaa valkotaulun näyttötilan (split, fullscreen, floating)
  */
 export function setMode(mode) {
@@ -1164,11 +1182,7 @@ export function setMode(mode) {
   panel.classList.add(`mode-${mode}`);
 
   // Split-tilassa lisätään rungolle luokka, joka siirtää pääsisällön puolikkaalle
-  if (mode === "split") {
-    document.body.classList.add("whiteboard-split-active");
-  } else {
-    document.body.classList.remove("whiteboard-split-active");
-  }
+  syncSplitBodyClass(mode === "split");
 
   // Nollataan AINA kaikki inline-sijainti ja mittatyylit konfliktien ja katoamisen estämiseksi
   panel.style.removeProperty("left");
@@ -1324,7 +1338,7 @@ export function closeWhiteboard() {
   try {
     localStorage.setItem("rauh_wb_open", "0");
   } catch (err) {}
-  document.body.classList.remove("whiteboard-split-active");
+  syncSplitBodyClass(false);
 
   // Poista aktiivinen tila herätenapeista
   document.querySelectorAll("#whiteboard-trigger-btn, #btn-lesson-whiteboard, #pres-wb-btn").forEach((btn) => {
