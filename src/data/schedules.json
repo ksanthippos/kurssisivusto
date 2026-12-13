@@ -21,6 +21,16 @@
             "date": "2026-11-20",
             "type": "*** KOE ***",
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
+          },
+          {
+            "date": "2026-12-15",
+            "type": "ARVIOINTIKESKUSTELUT",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
+          },
+          {
+            "date": "2026-12-18",
+            "type": "JOULUJUHLA",
+            "description": "Ei normaalia lukujärjestystä, kaikki omissa kotiryhmissään."
           }
         ],
         "continuations": []
@@ -64,6 +74,11 @@
             "date": "2026-12-07",
             "type": "*** KOE ***",
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
+          },
+          {
+            "date": "2026-12-16",
+            "type": "ARVIOINTIKESKUSTELUT",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
           }
         ],
         "continuations": [
@@ -103,6 +118,11 @@
             "date": "2026-11-30",
             "type": "*** KOE ***",
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
+          },
+          {
+            "date": "2026-12-17",
+            "type": "ARVIOINTIKESKUSTELUT",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
           }
         ],
         "continuations": []
@@ -121,6 +141,11 @@
             "date": "2026-12-14",
             "type": "*** KOE ***",
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
+          },
+          {
+            "date": "2026-12-17",
+            "type": "ARVIOINTIKESKUSTELUT",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
           }
         ],
         "continuations": [
@@ -162,6 +187,16 @@
             "date": "2026-12-04",
             "type": "ITSENÄISYYSJUHLA",
             "description": "Uusi aihe vasta ensi kerralla."
+          },
+          {
+            "date": "2026-12-15",
+            "type": "ARVIOINTIKESKUSTELUT",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
+          },
+          {
+            "date": "2026-12-18",
+            "type": "JOULUJUHLA",
+            "description": "Ei normaalia lukujärjestystä, kaikki omissa kotiryhmissään."
           }
         ],
         "continuations": [
@@ -208,6 +243,16 @@
             "date": "2026-12-02",
             "type": "*** KOE ***",
             "description": "Koealue ilmoitettu Wilmassa. Muista tulla ajoissa ja kaikki välineet mukaan."
+          },
+          {
+            "date": "2026-12-14",
+            "type": "ARVIOINTIKESKUSTELUT osa 1",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
+          },
+          {
+            "date": "2026-12-16",
+            "type": "ARVIOINTIKESKUSTELUT osa 2",
+            "description": "Henkilökohtaiset arviointikeskustelut ja muuta ohjelmaa. Kiitos kaikille kurssista!"
           }
         ],
         "continuations": []
@@ -236,6 +281,16 @@
             "date": "2026-11-12",
             "type": "TET-HARJOITTELU",
             "description": "9. luokkien TET-viikko. 8. luokkalaisilla poikkeusohjelmaa."
+          },
+          {
+            "date": "2026-12-15",
+            "type": "Pokeripeliä",
+            "description": "Texas Holdem - pokeria yleisön pyynnöstä."
+          },
+          {
+            "date": "2026-12-17",
+            "type": "Kurssin lopetus",
+            "description": "Muuta ohjelmaa. Kiitos kaikille kurssista!"
           }
         ],
         "continuations": [
